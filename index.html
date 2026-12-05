@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>에듀데이터랩 · 대학 학과 학생지표 아카이브</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --shorts-bg: #fef3c7;
+      --shorts-text: #92400e;
+      --long-bg: #e0e7ff;
+      --long-text: #3730a3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 10px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    main {
+      padding: 20px 16px 48px;
+    }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .badges {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge-shorts {
+      background: var(--shorts-bg);
+      color: var(--shorts-text);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .badge-long {
+      background: var(--long-bg);
+      color: var(--long-text);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .badge-year {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0;
+      word-break: keep-all;
+    }
+    .meta {
+      margin-top: auto;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .more-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+    .more-btn {
+      padding: 10px 22px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 780px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      gap: 12px;
+    }
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .close-btn {
+      border: none;
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .player-wrap {
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .player-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .modal-foot {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .modal-foot a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    @media (max-width: 640px) {
+      .filters { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-row">
+        <div>
+          <h1>에듀데이터랩 · 대학 학과 학생지표 아카이브</h1>
+          <div class="sub">쇼츠·롱폼 분류 및 대학·학과·연도별 검색</div>
+        </div>
+        <div class="sub" id="summaryText">데이터 불러오는 중...</div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-format="all" id="tabAll">전체</button>
+        <button class="tab-btn" data-format="shorts" id="tabShorts">쇼츠</button>
+        <button class="tab-btn" data-format="longform" id="tabLong">롱폼</button>
+      </div>
+
+      <div class="filters">
+        <input type="search" id="searchInput" placeholder="대학명, 학과명, 키워드로 검색 (예: 한양대, 로봇공학, 취업률)" />
+        <select id="yearSelect">
+          <option value="all">전체 연도</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="status-bar">
+        <span id="resultCount">0개 영상</span>
+        <span id="noticeText"></span>
+      </div>
+      <div class="grid" id="videoGrid"></div>
+      <div class="more-wrap" id="moreWrap" style="display:none;">
+        <button class="more-btn" id="moreBtn">더 보기</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <button class="close-btn" id="closeModal">닫기</button>
+      </div>
+      <div class="player-wrap" id="playerWrap"></div>
+      <div class="modal-foot">
+        <span id="modalMeta"></span>
+        <a id="ytDirectLink" href="#" target="_blank" rel="noopener noreferrer">유튜브에서 열기 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PAGE_SIZE = 48;
+    let allVideos = [];
+    let filteredVideos = [];
+    let currentFormat = "all";
+    let currentYear = "all";
+    let searchQuery = "";
+    let visibleCount = PAGE_SIZE;
+
+    const searchInput = document.getElementById("searchInput");
+    const yearSelect = document.getElementById("yearSelect");
+    const videoGrid = document.getElementById("videoGrid");
+    const resultCount = document.getElementById("resultCount");
+    const summaryText = document.getElementById("summaryText");
+    const noticeText = document.getElementById("noticeText");
+    const moreWrap = document.getElementById("moreWrap");
+    const moreBtn = document.getElementById("moreBtn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const playerWrap = document.getElementById("playerWrap");
+
+    function formatDuration(sec) {
+      const s = Number(sec) || 0;
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${String(r).padStart(2, "0")}`;
+    }
+
+    function updateCounts() {
+      const total = allVideos.length;
+      const shortsCnt = allVideos.filter(v => v.format === "shorts").length;
+      const longCnt = allVideos.filter(v => v.format === "longform").length;
+
+      document.getElementById("tabAll").textContent = `전체 (${total.toLocaleString()})`;
+      document.getElementById("tabShorts").textContent = `쇼츠 (${shortsCnt.toLocaleString()})`;
+      document.getElementById("tabLong").textContent = `롱폼 (${longCnt.toLocaleString()})`;
+      summaryText.textContent = `총 ${total.toLocaleString()}개 영상 · 쇼츠 ${shortsCnt.toLocaleString()} · 롱폼 ${longCnt.toLocaleString()}`;
+    }
+
+    function populateYears() {
+      const years = [...new Set(allVideos.map(v => v.year).filter(Boolean))].sort((a, b) => b - a);
+      years.forEach(y => {
+        const opt = document.createElement("option");
+        opt.value = String(y);
+        opt.textContent = `${y}년`;
+        yearSelect.appendChild(opt);
+      });
+    }
+
+    function applyFilters() {
+      const q = searchQuery.trim().toLowerCase();
+      filteredVideos = allVideos.filter(v => {
+        if (currentFormat !== "all" && v.format !== currentFormat) return false;
+        if (currentYear !== "all" && String(v.year) !== currentYear) return false;
+        if (q && !(v.title || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
+      visibleCount = PAGE_SIZE;
+      renderGrid();
+    }
+
+    function renderGrid() {
+      resultCount.textContent = `검색 결과: ${filteredVideos.length.toLocaleString()}개`;
+      const slice = filteredVideos.slice(0, visibleCount);
+
+      if (slice.length === 0) {
+        videoGrid.innerHTML = `<p class="sub">조건에 맞는 영상이 없습니다.</p>`;
+        moreWrap.style.display = "none";
+        return;
+      }
+
+      videoGrid.innerHTML = slice.map(v => {
+        const isShorts = v.format === "shorts";
+        const badgeClass = isShorts ? "badge-shorts" : "badge-long";
+        const badgeLabel = isShorts ? "쇼츠" : "롱폼";
+        const thumb = v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+        return `
+          <article class="card" data-id="${v.id}">
+            <div class="thumb-wrap">
+              <img src="${thumb}" alt="" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="badges">
+                <span class="${badgeClass}">${badgeLabel}</span>
+                ${v.year ? `<span class="badge-year">${v.year}</span>` : ""}
+              </div>
+              <h3 class="title">${escapeHtml(v.title)}</h3>
+              <div class="meta">
+                <span>${v.published_at || ""}</span>
+                <span>${formatDuration(v.duration_sec)}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      moreWrap.style.display = filteredVideos.length > visibleCount ? "block" : "none";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function openModal(video) {
+      document.getElementById("modalTitle").textContent = video.title;
+      document.getElementById("modalMeta").textContent =
+        `${video.format === "shorts" ? "쇼츠" : "롱폼"} · ${video.published_at || ""} · ${formatDuration(video.duration_sec)}`;
+      document.getElementById("ytDirectLink").href = `https://www.youtube.com/watch?v=${video.id}`;
+      playerWrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${video.id}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      playerWrap.innerHTML = "";
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFormat = btn.dataset.format;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      applyFilters();
+    });
+
+    yearSelect.addEventListener("change", e => {
+      currentYear = e.target.value;
+      applyFilters();
+    });
+
+    moreBtn.addEventListener("click", () => {
+      visibleCount += PAGE_SIZE;
+      renderGrid();
+    });
+
+    videoGrid.addEventListener("click", e => {
+      const card = e.target.closest(".card");
+      if (!card) return;
+      const vid = card.dataset.id;
+      const found = allVideos.find(v => v.id === vid);
+      if (found) openModal(found);
+    });
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", e => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    fetch("./videos.json")
+      .then(res => {
+        if (!res.ok) throw new Error("videos.json 없음");
+        return res.json();
+      })
+      .then(data => {
+        allVideos = Array.isArray(data) ? data : [];
+        updateCounts();
+        populateYears();
+        applyFilters();
+      })
+      .catch(() => {
+        noticeText.textContent = "videos.json 파일이 아직 저장소에 없습니다. videos.json을 업로드하면 5,424개 영상이 표시됩니다.";
+        summaryText.textContent = "videos.json 대기 중";
+        resultCount.textContent = "검색 결과: 0개";
+      });
+  </script>
+</body>
+</html>
