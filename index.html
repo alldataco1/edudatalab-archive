@@ -7,486 +7,1215 @@
   <style>
     :root {
       --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --shorts-bg: #fef3c7;
-      --shorts-text: #92400e;
-      --long-bg: #e0e7ff;
-      --long-text: #3730a3;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --badge-4yr-bg: #eef2ff;
+      --badge-4yr-text: #3730a3;
+      --badge-2yr-bg: #f0fdf4;
+      --badge-2yr-text: #166534;
+      --badge-long-bg: #fef3c7;
+      --badge-long-text: #92400e;
+      --badge-long-border: #fde68a;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      padding: 0;
     }
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--line);
-      padding: 20px 16px;
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .top-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 30;
     }
-    .wrap {
-      max-width: 1120px;
+
+    .header-inner {
+      max-width: 1440px;
       margin: 0 auto;
-    }
-    .top-row {
+      padding: 16px 24px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
     }
-    h1 {
-      margin: 0;
+
+    .brand-title {
       font-size: 1.25rem;
       font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
     }
-    .sub {
-      color: var(--muted);
-      font-size: 0.9rem;
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
-    .tabs {
+
+    .header-stats {
       display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
       flex-wrap: wrap;
-    }
-    .tab-btn {
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .filters {
-      display: grid;
-      grid-template-columns: 1fr 160px;
-      gap: 10px;
-    }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: #fff;
-      color: var(--text);
-    }
-    main {
-      padding: 20px 16px 48px;
-    }
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      flex-wrap: wrap;
       gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-sub);
     }
-    .grid {
+
+    .stat-pill {
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .stat-pill strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .stat-pill.long-pill {
+      background: var(--badge-long-bg);
+      color: var(--badge-long-text);
+      border: 1px solid var(--badge-long-border);
+    }
+
+    .stat-pill.long-pill strong {
+      color: var(--badge-long-text);
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
+      grid-template-columns: 268px 1fr;
+      gap: 24px;
+      align-items: start;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
+
+    /* Left Sidebar */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      position: sticky;
+      top: 88px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding: 0 8px;
+    }
+
+    .zone-list {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      gap: 4px;
     }
-    .card:hover {
+
+    .zone-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .zone-btn:hover {
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+
+    .zone-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+      font-weight: 700;
+    }
+
+    .zone-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding-right: 8px;
+    }
+
+    .zone-count {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .zone-btn.active .zone-count {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    .type-filter-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .type-btn {
+      padding: 8px 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .type-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .type-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .format-filter-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .format-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .format-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .format-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    .format-btn .fmt-count {
+      font-size: 0.76rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .format-btn.active .fmt-count {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .sidebar-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      min-width: 0;
+    }
+
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 240px 130px 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .control-select,
+    .control-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background: var(--surface);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .control-select:focus,
+    .control-input:focus {
+      border-color: var(--primary);
+    }
+
+    .reset-btn {
+      height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    /* Search & Filter Result Summary Box */
+    .result-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .result-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    .result-main-count {
+      font-size: 1rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .result-main-count strong {
+      color: var(--primary);
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .result-sub-breakdown {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .result-sub-breakdown strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .active-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .active-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Video Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .video-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-border);
     }
+
+    .video-card.is-longform {
+      border-color: #fcd34d;
+    }
+
     .thumb-wrap {
       position: relative;
+      width: 100%;
       aspect-ratio: 16 / 9;
-      background: #e2e8f0;
+      background: #0f172a;
       overflow: hidden;
     }
+
     .thumb-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+
+    /* Top-right Region Badge */
+    .region-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.84);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+      letter-spacing: -0.01em;
+    }
+
+    /* Top-left Long-form Indicator on Thumbnail */
+    .longform-thumb-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .duration-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
     .card-body {
-      padding: 12px;
+      padding: 12px 14px 14px;
       display: flex;
       flex-direction: column;
+      flex: 1;
       gap: 8px;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      line-height: 1.3;
+    }
+
+    .badge-school {
+      background: var(--primary-soft);
+      color: var(--primary);
+      max-width: 155px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge-4yr {
+      background: var(--badge-4yr-bg);
+      color: var(--badge-4yr-text);
+    }
+
+    .badge-2yr {
+      background: var(--badge-2yr-bg);
+      color: var(--badge-2yr-text);
+    }
+
+    .badge-long {
+      background: var(--badge-long-bg);
+      color: var(--badge-long-text);
+      border: 1px solid var(--badge-long-border);
+      font-weight: 700;
+    }
+
+    .badge-year {
+      background: #f1f5f9;
+      color: var(--text-sub);
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.42;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
       flex: 1;
     }
-    .badges {
+
+    .card-footer {
       display: flex;
-      gap: 6px;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: space-between;
       font-size: 0.78rem;
-      font-weight: 600;
+      color: var(--text-muted);
+      padding-top: 6px;
+      border-top: 1px solid #f1f5f9;
     }
-    .badge-shorts {
-      background: var(--shorts-bg);
-      color: var(--shorts-text);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .badge-long {
-      background: var(--long-bg);
-      color: var(--long-text);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .badge-year {
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin: 0;
-      word-break: keep-all;
-    }
-    .meta {
-      margin-top: auto;
-      font-size: 0.8rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-    }
-    .more-wrap {
-      text-align: center;
+
+    /* Pagination / Load More */
+    .load-more-wrap {
       margin-top: 24px;
+      text-align: center;
     }
-    .more-btn {
-      padding: 10px 22px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #fff;
+
+    .load-more-btn {
+      padding: 11px 28px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+
+    .load-more-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .state-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-muted);
       font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
     }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .video-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
-    .modal-backdrop.open {
-      display: flex;
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .zone-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .zone-btn {
+        width: auto;
+      }
+      .format-filter-group {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .filter-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .control-input {
+        grid-column: 1 / -1;
+      }
     }
-    .modal {
-      background: #fff;
-      border-radius: 14px;
-      max-width: 780px;
-      width: 100%;
-      overflow: hidden;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--line);
-      gap: 12px;
-    }
-    .modal-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin: 0;
-    }
-    .close-btn {
-      border: none;
-      background: #f1f5f9;
-      padding: 6px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .player-wrap {
-      aspect-ratio: 16 / 9;
-      background: #000;
-    }
-    .player-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .modal-foot {
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .modal-foot a {
-      color: var(--accent);
-      font-weight: 600;
-      text-decoration: none;
-    }
+
     @media (max-width: 640px) {
-      .filters { grid-template-columns: 1fr; }
+      .layout {
+        padding: 16px;
+      }
+      .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .filter-row {
+        grid-template-columns: 1fr;
+      }
+      .format-filter-group {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <div class="top-row">
-        <div>
-          <h1>에듀데이터랩 · 대학 학과 학생지표 아카이브</h1>
-          <div class="sub">쇼츠·롱폼 분류 및 대학·학과·연도별 검색</div>
-        </div>
-        <div class="sub" id="summaryText">데이터 불러오는 중...</div>
+  <header class="top-header">
+    <div class="header-inner">
+      <div>
+        <div class="brand-title">에듀데이터랩 · 대학 학과 학생지표 아카이브</div>
+        <div class="brand-sub">권역별 · 학제별(4년제/전문대) · 대학별 학생지표 영상 탐색</div>
       </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" data-format="all" id="tabAll">전체</button>
-        <button class="tab-btn" data-format="shorts" id="tabShorts">쇼츠</button>
-        <button class="tab-btn" data-format="longform" id="tabLong">롱폼</button>
-      </div>
-
-      <div class="filters">
-        <input type="search" id="searchInput" placeholder="대학명, 학과명, 키워드로 검색 (예: 한양대, 로봇공학, 취업률)" />
-        <select id="yearSelect">
-          <option value="all">전체 연도</option>
-        </select>
+      <div class="header-stats">
+        <span class="stat-pill">전체 영상 <strong id="totalCount">-</strong>개</span>
+        <span class="stat-pill">쇼츠(60초 미만) <strong id="totalShortsCount">-</strong>개</span>
+        <span class="stat-pill long-pill">롱폼(60초 이상) <strong id="totalLongCount">-</strong>개</span>
+        <span class="stat-pill" id="latestDatePill">최신 업데이트 -</span>
       </div>
     </div>
   </header>
 
-  <main>
-    <div class="wrap">
-      <div class="status-bar">
-        <span id="resultCount">0개 영상</span>
-        <span id="noticeText"></span>
-      </div>
-      <div class="grid" id="videoGrid"></div>
-      <div class="more-wrap" id="moreWrap" style="display:none;">
-        <button class="more-btn" id="moreBtn">더 보기</button>
-      </div>
-    </div>
-  </main>
+  <div class="layout">
+    <!-- Left Sidebar: 5 Regions + 기타·미분류 + School Type + Format -->
+    <aside class="sidebar">
+      <div class="sidebar-section-title">권역별 분류</div>
+      <ul class="zone-list" id="zoneList"></ul>
 
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 class="modal-title" id="modalTitle"></h2>
-        <button class="close-btn" id="closeModal">닫기</button>
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-section-title">학제 구분</div>
+      <div class="type-filter-group" id="typeGroup">
+        <button type="button" class="type-btn active" data-type="ALL">전체</button>
+        <button type="button" class="type-btn" data-type="4년제">4년제</button>
+        <button type="button" class="type-btn" data-type="전문대">전문대</button>
       </div>
-      <div class="player-wrap" id="playerWrap"></div>
-      <div class="modal-foot">
-        <span id="modalMeta"></span>
-        <a id="ytDirectLink" href="#" target="_blank" rel="noopener noreferrer">유튜브에서 열기 ↗</a>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-section-title">영상 길이 (60초 기준)</div>
+      <div class="format-filter-group" id="formatGroup">
+        <button type="button" class="format-btn active" data-format="ALL">
+          <span>전체 길이</span>
+          <span class="fmt-count" id="fmtAllCount">0</span>
+        </button>
+        <button type="button" class="format-btn" data-format="shorts">
+          <span>쇼츠 (60초 미만)</span>
+          <span class="fmt-count" id="fmtShortsCount">0</span>
+        </button>
+        <button type="button" class="format-btn" data-format="long">
+          <span>롱폼 (60초 이상)</span>
+          <span class="fmt-count" id="fmtLongCount">0</span>
+        </button>
       </div>
-    </div>
+
+      <div class="sidebar-note">
+        재생 시간(<code>duration_sec</code>) 60초 이상 영상을 롱폼으로 자동 식별합니다.
+      </div>
+    </aside>
+
+    <!-- Right Main Content -->
+    <main class="main-area">
+      <section class="filter-panel">
+        <div class="filter-row">
+          <select id="schoolSelect" class="control-select" aria-label="대학 선택">
+            <option value="ALL">전체 대학</option>
+          </select>
+
+          <select id="yearSelect" class="control-select" aria-label="연도 선택">
+            <option value="ALL">전체 연도</option>
+          </select>
+
+          <input
+            type="text"
+            id="searchInput"
+            class="control-input"
+            placeholder="대학명, 학과명, 전공, 계약학과 등 키워드 검색"
+          />
+
+          <button type="button" id="resetBtn" class="reset-btn">초기화</button>
+        </div>
+      </section>
+
+      <div class="result-bar">
+        <div class="result-summary">
+          <span class="result-main-count">검색 결과 <strong id="filteredCount">0</strong>개</span>
+          <span class="result-sub-breakdown">
+            쇼츠 <strong id="filteredShortsCount">0</strong>개 · 롱폼 <strong id="filteredLongCount">0</strong>개 · 대학 <strong id="filteredSchoolCount">0</strong>개교
+          </span>
+        </div>
+        <div class="active-tags" id="activeTags"></div>
+      </div>
+
+      <div id="gridContainer">
+        <div class="state-box">영상 데이터를 불러오는 중입니다...</div>
+      </div>
+
+      <div class="load-more-wrap" id="loadMoreWrap" style="display: none;">
+        <button type="button" id="loadMoreBtn" class="load-more-btn">더 보기</button>
+      </div>
+    </main>
   </div>
 
   <script>
-    const PAGE_SIZE = 48;
-    let allVideos = [];
-    let filteredVideos = [];
-    let currentFormat = "all";
-    let currentYear = "all";
-    let searchQuery = "";
-    let visibleCount = PAGE_SIZE;
+    // [schName, city, zone, schoolType] from school_2026.xlsx (421 institutions)
+    const RAW_SCHOOLS = [["가야대학교(김해)","경남","대구·울산·부산·경북·경남","4년제"],["가천대학교","경기","경기·인천·강원","4년제"],["가톨릭관동대학교","강원","경기·인천·강원","4년제"],["가톨릭꽃동네대학교","충북","대전·세종·충남·충북","4년제"],["가톨릭대학교","경기","경기·인천·강원","4년제"],["가톨릭대학교_제2캠퍼스","서울","서울","4년제"],["가톨릭대학교_제3캠퍼스","서울","서울","4년제"],["감리교신학대학교","서울","서울","4년제"],["강남대학교","경기","경기·인천·강원","4년제"],["강서대학교","서울","서울","4년제"],["강원대학교","강원","경기·인천·강원","4년제"],["강원대학교_제2캠퍼스","강원","경기·인천·강원","4년제"],["강원대학교_제3캠퍼스","강원","경기·인천·강원","4년제"],["강원대학교_제4캠퍼스","강원","경기·인천·강원","4년제"],["건국대학교","서울","서울","4년제"],["건국대학교(글로컬)_분교","충북","대전·세종·충남·충북","4년제"],["건양대학교","충남","대전·세종·충남·충북","4년제"],["건양대학교_제2캠퍼스","대전","대전·세종·충남·충북","4년제"],["건양사이버대학교","대전","대전·세종·충남·충북","4년제"],["경기대학교","경기","경기·인천·강원","4년제"],["경기대학교_제2캠퍼스","서울","서울","4년제"],["경남과학기술대학교","경남","대구·울산·부산·경북·경남","4년제"],["경남대학교","경남","대구·울산·부산·경북·경남","4년제"],["경동대학교","강원","경기·인천·강원","4년제"],["경동대학교_제3캠퍼스","강원","경기·인천·강원","4년제"],["경동대학교_제4캠퍼스","경기","경기·인천·강원","4년제"],["경북대학교","대구","대구·울산·부산·경북·경남","4년제"],["경상국립대학교","경남","대구·울산·부산·경북·경남","4년제"],["경성대학교","부산","대구·울산·부산·경북·경남","4년제"],["경운대학교","경북","대구·울산·부산·경북·경남","4년제"],["경인교육대학교","인천","경기·인천·강원","4년제"],["경인교육대학교_제2캠퍼스","경기","경기·인천·강원","4년제"],["경일대학교","경북","대구·울산·부산·경북·경남","4년제"],["경희대학교","서울","서울","4년제"],["경희사이버대학교","서울","서울","4년제"],["계명대학교","대구","대구·울산·부산·경북·경남","4년제"],["고려대학교","서울","서울","4년제"],["고려대학교(세종)_분교","세종","대전·세종·충남·충북","4년제"],["고려사이버대학교","서울","서울","4년제"],["고신대학교","부산","대구·울산·부산·경북·경남","4년제"],["공주교육대학교","충남","대전·세종·충남·충북","4년제"],["광신대학교","광주","광주·전남·전북·제주","4년제"],["광운대학교","서울","서울","4년제"],["광주가톨릭대학교","광주","광주·전남·전북·제주","4년제"],["광주과학기술원","광주","광주·전남·전북·제주","4년제"],["광주교육대학교","광주","광주·전남·전북·제주","4년제"],["광주대학교","광주","광주·전남·전북·제주","4년제"],["광주여자대학교","광주","광주·전남·전북·제주","4년제"],["국립강릉원주대학교","강원","경기·인천·강원","4년제"],["국립강릉원주대학교_제2캠퍼스","강원","경기·인천·강원","4년제"],["국립경국대학교","경북","대구·울산·부산·경북·경남","4년제"],["국립공주대학교","충남","대전·세종·충남·충북","4년제"],["국립군산대학교","전북","광주·전남·전북·제주","4년제"],["국립금오공과대학교","경북","대구·울산·부산·경북·경남","4년제"],["국립목포대학교","광주","광주·전남·전북·제주","4년제"],["국립목포대학교(담양캠퍼스)_제2캠퍼스","광주","광주·전남·전북·제주","4년제"],["국립목포해양대학교","광주","광주·전남·전북·제주","4년제"],["국립부경대학교","부산","대구·울산·부산·경북·경남","4년제"],["국립순천대학교","광주","광주·전남·전북·제주","4년제"],["국립창원대학교","경남","대구·울산·부산·경북·경남","4년제"],["국립창원대학교(거창캠퍼스)_제2캠퍼스","경남","대구·울산·부산·경북·경남","4년제"],["국립창원대학교(남해캠퍼스)_제3캠퍼스","경남","대구·울산·부산·경북·경남","4년제"],["국립한국교통대학교","충북","대전·세종·충남·충북","4년제"],["국립한국해양대학교","부산","대구·울산·부산·경북·경남","4년제"],["국립한밭대학교","대전","대전·세종·충남·충북","4년제"],["국민대학교","서울","서울","4년제"],["국제사이버대학교","경기","경기·인천·강원","4년제"],["극동대학교","충북","대전·세종·충남·충북","4년제"],["글로벌사이버대학교","충남","대전·세종·충남·충북","4년제"],["금강대학교","충남","대전·세종·충남·충북","4년제"],["김천대학교","경북","대구·울산·부산·경북·경남","4년제"],["나사렛대학교","충남","대전·세종·충남·충북","4년제"],["남부대학교","광주","광주·전남·전북·제주","4년제"],["남서울대학교","충남","대전·세종·충남·충북","4년제"],["단국대학교","경기","경기·인천·강원","4년제"],["단국대학교_제2캠퍼스","충남","대전·세종·충남·충북","4년제"],["대구가톨릭대학교","경북","대구·울산·부산·경북·경남","4년제"],["대구경북과학기술원","대구","대구·울산·부산·경북·경남","4년제"],["대구교육대학교","대구","대구·울산·부산·경북·경남","4년제"],["대구대학교","경북","대구·울산·부산·경북·경남","4년제"],["대구사이버대학교","경북","대구·울산·부산·경북·경남","4년제"],["대구예술대학교","경북","대구·울산·부산·경북·경남","4년제"],["대구한의대학교","경북","대구·울산·부산·경북·경남","4년제"],["대신대학교","경북","대구·울산·부산·경북·경남","4년제"],["대전가톨릭대학교","세종","대전·세종·충남·충북","4년제"],["대전대학교","대전","대전·세종·충남·충북","4년제"],["대전신학대학교","대전","대전·세종·충남·충북","4년제"],["대진대학교","경기","경기·인천·강원","4년제"],["덕성여자대학교","서울","서울","4년제"],["동국대학교","서울","서울","4년제"],["동국대학교(WISE)_분교","경북","대구·울산·부산·경북·경남","4년제"],["동덕여자대학교","서울","서울","4년제"],["동명대학교","부산","대구·울산·부산·경북·경남","4년제"],["동서대학교","부산","대구·울산·부산·경북·경남","4년제"],["동신대학교","광주","광주·전남·전북·제주","4년제"],["동아대학교","부산","대구·울산·부산·경북·경남","4년제"],["동양대학교","경북","대구·울산·부산·경북·경남","4년제"],["동의대학교","부산","대구·울산·부산·경북·경남","4년제"],["디지털서울문화예술대학교","서울","서울","4년제"],["루터대학교","경기","경기·인천·강원","4년제"],["명지대학교","경기","경기·인천·강원","4년제"],["명지대학교_제2캠퍼스","서울","서울","4년제"],["목원대학교","대전","대전·세종·충남·충북","4년제"],["목포가톨릭대학교","광주","광주·전남·전북·제주","4년제"],["배재대학교","대전","대전·세종·충남·충북","4년제"],["백석대학교","충남","대전·세종·충남·충북","4년제"],["부산가톨릭대학교","부산","대구·울산·부산·경북·경남","4년제"],["부산교육대학교","부산","대구·울산·부산·경북·경남","4년제"],["부산대학교","부산","대구·울산·부산·경북·경남","4년제"],["부산디지털대학교","부산","대구·울산·부산·경북·경남","4년제"],["부산외국어대학교","부산","대구·울산·부산·경북·경남","4년제"],["부산장신대학교","경남","대구·울산·부산·경북·경남","4년제"],["사이버한국외국어대학교","서울","서울","4년제"],["삼육대학교","서울","서울","4년제"],["상명대학교","서울","서울","4년제"],["상명대학교_제2캠퍼스","충남","대전·세종·충남·충북","4년제"],["상지대학교","강원","경기·인천·강원","4년제"],["서강대학교","서울","서울","4년제"],["서경대학교","서울","서울","4년제"],["서울과학기술대학교","서울","서울","4년제"],["서울교육대학교","서울","서울","4년제"],["서울기독대학교","서울","서울","4년제"],["서울대학교","서울","서울","4년제"],["서울디지털대학교","서울","서울","4년제"],["서울사이버대학교","서울","서울","4년제"],["서울시립대학교","서울","서울","4년제"],["서울신학대학교","경기","경기·인천·강원","4년제"],["서울여자대학교","서울","서울","4년제"],["서울장신대학교","경기","경기·인천·강원","4년제"],["서울한영대학교","서울","서울","4년제"],["서원대학교","충북","대전·세종·충남·충북","4년제"],["선문대학교","충남","대전·세종·충남·충북","4년제"],["성결대학교","경기","경기·인천·강원","4년제"],["성공회대학교","서울","서울","4년제"],["성균관대학교","서울","서울","4년제"],["성신여자대학교","서울","서울","4년제"],["세명대학교","충북","대전·세종·충남·충북","4년제"],["세종대학교","서울","서울","4년제"],["세종사이버대학교","서울","서울","4년제"],["세한대학교","광주","광주·전남·전북·제주","4년제"],["송원대학교","광주","광주·전남·전북·제주","4년제"],["수원가톨릭대학교","경기","경기·인천·강원","4년제"],["수원대학교","경기","경기·인천·강원","4년제"],["숙명여자대학교","서울","서울","4년제"],["순복음총회신학교","충북","대전·세종·충남·충북","4년제"],["순천향대학교","충남","대전·세종·충남·충북","4년제"],["숭실대학교","서울","서울","4년제"],["숭실사이버대학교","서울","서울","4년제"],["신경주대학교","경북","대구·울산·부산·경북·경남","4년제"],["신라대학교","부산","대구·울산·부산·경북·경남","4년제"],["신한대학교","경기","경기·인천·강원","4년제"],["신한대학교_제2캠퍼스","경기","경기·인천·강원","4년제"],["아신대학교","경기","경기·인천·강원","4년제"],["아주대학교","경기","경기·인천·강원","4년제"],["안양대학교","경기","경기·인천·강원","4년제"],["안양대학교_제2캠퍼스","인천","경기·인천·강원","4년제"],["연세대학교","서울","서울","4년제"],["연세대학교(미래)_분교","강원","경기·인천·강원","4년제"],["영남대학교","경북","대구·울산·부산·경북·경남","4년제"],["영남신학대학교","경북","대구·울산·부산·경북·경남","4년제"],["영산대학교(양산)_제2캠퍼스","경남","대구·울산·부산·경북·경남","4년제"],["영산대학교(해운대)","부산","대구·울산·부산·경북·경남","4년제"],["영산선학대학교","광주","광주·전남·전북·제주","4년제"],["예수대학교","전북","광주·전남·전북·제주","4년제"],["예원예술대학교","전북","광주·전남·전북·제주","4년제"],["예원예술대학교_제2캠퍼스","경기","경기·인천·강원","4년제"],["용인대학교","경기","경기·인천·강원","4년제"],["우석대학교","전북","광주·전남·전북·제주","4년제"],["우송대학교","대전","대전·세종·충남·충북","4년제"],["울산과학기술원","울산","대구·울산·부산·경북·경남","4년제"],["울산대학교","울산","대구·울산·부산·경북·경남","4년제"],["원광대학교","전북","광주·전남·전북·제주","4년제"],["원광디지털대학교","전북","광주·전남·전북·제주","4년제"],["위덕대학교","경북","대구·울산·부산·경북·경남","4년제"],["유원대학교","충북","대전·세종·충남·충북","4년제"],["을지대학교","대전","대전·세종·충남·충북","4년제"],["을지대학교_제2캠퍼스","경기","경기·인천·강원","4년제"],["을지대학교_제3캠퍼스","경기","경기·인천·강원","4년제"],["이화여자대학교","서울","서울","4년제"],["인제대학교","경남","대구·울산·부산·경북·경남","4년제"],["인천가톨릭대학교","인천","경기·인천·강원","4년제"],["인천가톨릭대학교_제2캠퍼스","인천","경기·인천·강원","4년제"],["인천대학교","인천","경기·인천·강원","4년제"],["인하대학교","인천","경기·인천·강원","4년제"],["장로회신학대학교","서울","서울","4년제"],["전남대학교","광주","광주·전남·전북·제주","4년제"],["전남대학교_제2캠퍼스","광주","광주·전남·전북·제주","4년제"],["전북대학교","전북","광주·전남·전북·제주","4년제"],["전주교육대학교","전북","광주·전남·전북·제주","4년제"],["전주대학교","전북","광주·전남·전북·제주","4년제"],["정석대학","서울","서울","4년제"],["제주국제대학교","제주","광주·전남·전북·제주","4년제"],["제주대학교","제주","광주·전남·전북·제주","4년제"],["조선대학교","광주","광주·전남·전북·제주","4년제"],["중부대학교","충남","대전·세종·충남·충북","4년제"],["중앙대학교","서울","서울","4년제"],["중앙대학교_제2캠퍼스","경기","경기·인천·강원","4년제"],["중앙승가대학교","경기","경기·인천·강원","4년제"],["중원대학교","충북","대전·세종·충남·충북","4년제"],["진주교육대학교","경남","대구·울산·부산·경북·경남","4년제"],["차의과학대학교","경기","경기·인천·강원","4년제"],["창신대학교","경남","대구·울산·부산·경북·경남","4년제"],["청운대학교","충남","대전·세종·충남·충북","4년제"],["청주교육대학교","충북","대전·세종·충남·충북","4년제"],["청주대학교","충북","대전·세종·충남·충북","4년제"],["초당대학교","광주","광주·전남·전북·제주","4년제"],["총신대학교","서울","서울","4년제"],["추계예술대학교","서울","서울","4년제"],["춘천교육대학교","강원","경기·인천·강원","4년제"],["충남대학교","대전","대전·세종·충남·충북","4년제"],["충북대학교","충북","대전·세종·충남·충북","4년제"],["칼빈대학교","경기","경기·인천·강원","4년제"],["태재대학교","서울","서울","4년제"],["평택대학교","경기","경기·인천·강원","4년제"],["포항공과대학교","경북","대구·울산·부산·경북·경남","4년제"],["한경국립대학교","경기","경기·인천·강원","4년제"],["한국공학대학교","경기","경기·인천·강원","4년제"],["한국과학기술원","대전","대전·세종·충남·충북","4년제"],["한국교원대학교","충북","대전·세종·충남·충북","4년제"],["한국기술교육대학교","충남","대전·세종·충남·충북","4년제"],["한국방송통신대학교","서울","서울","4년제"],["한국성서대학교","서울","서울","4년제"],["한국에너지공과대학교","광주","광주·전남·전북·제주","4년제"],["한국열린사이버대학교","서울","서울","4년제"],["한국예술종합학교","서울","서울","4년제"],["한국외국어대학교","서울","서울","4년제"],["한국전통문화대학교","충남","대전·세종·충남·충북","4년제"],["한국체육대학교","서울","서울","4년제"],["한국침례신학대학교","대전","대전·세종·충남·충북","4년제"],["한국항공대학교","경기","경기·인천·강원","4년제"],["한남대학교","대전","대전·세종·충남·충북","4년제"],["한동대학교","경북","대구·울산·부산·경북·경남","4년제"],["한라대학교","강원","경기·인천·강원","4년제"],["한림대학교","강원","경기·인천·강원","4년제"],["한서대학교","충남","대전·세종·충남·충북","4년제"],["한성대학교","서울","서울","4년제"],["한세대학교","경기","경기·인천·강원","4년제"],["한신대학교","경기","경기·인천·강원","4년제"],["한양대학교","서울","서울","4년제"],["한양대학교(ERICA)_분교","경기","경기·인천·강원","4년제"],["한양사이버대학교","서울","서울","4년제"],["한일장신대학교","전북","광주·전남·전북·제주","4년제"],["협성대학교","경기","경기·인천·강원","4년제"],["호남대학교","광주","광주·전남·전북·제주","4년제"],["호남신학대학교","광주","광주·전남·전북·제주","4년제"],["호서대학교","충남","대전·세종·충남·충북","4년제"],["호원대학교","전북","광주·전남·전북·제주","4년제"],["홍익대학교","서울","서울","4년제"],["홍익대학교_제2캠퍼스","세종","대전·세종·충남·충북","4년제"],["화성의과학대학교","경기","경기·인천·강원","4년제"],["화신사이버대학교","부산","대구·울산·부산·경북·경남","4년제"],["ICT폴리텍대학","경기","경기·인천·강원","전문대"],["가톨릭상지대학교","경북","대구·울산·부산·경북·경남","전문대"],["강동대학교","충북","대전·세종·충남·충북","전문대"],["강릉영동대학교","강원","경기·인천·강원","전문대"],["강원도립대학교","강원","경기·인천·강원","전문대"],["거제대학교","경남","대구·울산·부산·경북·경남","전문대"],["경기과학기술대학교","경기","경기·인천·강원","전문대"],["경남도립거창대학","경남","대구·울산·부산·경북·경남","전문대"],["경남도립남해대학","경남","대구·울산·부산·경북·경남","전문대"],["경남정보대학교","부산","대구·울산·부산·경북·경남","전문대"],["경민대학교","경기","경기·인천·강원","전문대"],["경복대학교","경기","경기·인천·강원","전문대"],["경북과학대학교","경북","대구·울산·부산·경북·경남","전문대"],["경북도립대학교","경북","대구·울산·부산·경북·경남","전문대"],["경북보건대학교","경북","대구·울산·부산·경북·경남","전문대"],["경북전문대학교","경북","대구·울산·부산·경북·경남","전문대"],["경인여자대학교","인천","경기·인천·강원","전문대"],["계명문화대학교","대구","대구·울산·부산·경북·경남","전문대"],["계원예술대학교","경기","경기·인천·강원","전문대"],["광양보건대학교","광주","광주·전남·전북·제주","전문대"],["광주보건대학교","광주","광주·전남·전북·제주","전문대"],["구미대학교","경북","대구·울산·부산·경북·경남","전문대"],["국제대학교","경기","경기·인천·강원","전문대"],["군산간호대학교","전북","광주·전남·전북·제주","전문대"],["군장대학교","전북","광주·전남·전북·제주","전문대"],["기독간호대학교","광주","광주·전남·전북·제주","전문대"],["김포대학교","경기","경기·인천·강원","전문대"],["김해대학교","경남","대구·울산·부산·경북·경남","전문대"],["나주대학교","광주","광주·전남·전북·제주","전문대"],["농협대학교","경기","경기·인천·강원","전문대"],["대경대학교","경북","대구·울산·부산·경북·경남","전문대"],["대구공업대학교","대구","대구·울산·부산·경북·경남","전문대"],["대구과학대학교","대구","대구·울산·부산·경북·경남","전문대"],["대구보건대학교","대구","대구·울산·부산·경북·경남","전문대"],["대덕대학교","대전","대전·세종·충남·충북","전문대"],["대동대학교","부산","대구·울산·부산·경북·경남","전문대"],["대림대학교","경기","경기·인천·강원","전문대"],["대원대학교","충북","대전·세종·충남·충북","전문대"],["대전과학기술대학교","대전","대전·세종·충남·충북","전문대"],["대전보건대학교","대전","대전·세종·충남·충북","전문대"],["동강대학교","광주","광주·전남·전북·제주","전문대"],["동남보건대학교","경기","경기·인천·강원","전문대"],["동서울대학교","경기","경기·인천·강원","전문대"],["동아방송예술대학교","경기","경기·인천·강원","전문대"],["동아보건대학교","광주","광주·전남·전북·제주","전문대"],["동양미래대학교","서울","서울","전문대"],["동원과학기술대학교","경남","대구·울산·부산·경북·경남","전문대"],["동원대학교","경기","경기·인천·강원","전문대"],["동의과학대학교","부산","대구·울산·부산·경북·경남","전문대"],["두원공과대학교","경기","경기·인천·강원","전문대"],["마산대학교","경남","대구·울산·부산·경북·경남","전문대"],["명지전문대학","서울","서울","전문대"],["목포과학대학교","광주","광주·전남·전북·제주","전문대"],["문경대학교","경북","대구·울산·부산·경북·경남","전문대"],["배화여자대학교","서울","서울","전문대"],["백석문화대학교","충남","대전·세종·충남·충북","전문대"],["백제예술대학교","전북","광주·전남·전북·제주","전문대"],["부산경상대학교","부산","대구·울산·부산·경북·경남","전문대"],["부산과학기술대학교","부산","대구·울산·부산·경북·경남","전문대"],["부산보건대학교","부산","대구·울산·부산·경북·경남","전문대"],["부산여자대학교","부산","대구·울산·부산·경북·경남","전문대"],["부산예술대학교","부산","대구·울산·부산·경북·경남","전문대"],["부천대학교","경기","경기·인천·강원","전문대"],["삼육보건대학교","서울","서울","전문대"],["상지영서대학교","강원","경기·인천·강원","전문대"],["서라벌대학교","경북","대구·울산·부산·경북·경남","전문대"],["서영대학교","광주","광주·전남·전북·제주","전문대"],["서울여자간호대학교","서울","서울","전문대"],["서울예술대학교","경기","경기·인천·강원","전문대"],["서일대학교","서울","서울","전문대"],["서정대학교","경기","경기·인천·강원","전문대"],["선린대학교","경북","대구·울산·부산·경북·경남","전문대"],["성심외국어대학","부산","대구·울산·부산·경북·경남","전문대"],["성운대학교","경북","대구·울산·부산·경북·경남","전문대"],["세경대학교","강원","경기·인천·강원","전문대"],["송곡대학교","강원","경기·인천·강원","전문대"],["송호대학교","강원","경기·인천·강원","전문대"],["수성대학교","대구","대구·울산·부산·경북·경남","전문대"],["수원과학대학교","경기","경기·인천·강원","전문대"],["수원여자대학교","경기","경기·인천·강원","전문대"],["순천제일대학교","광주","광주·전남·전북·제주","전문대"],["숭의여자대학교","서울","서울","전문대"],["신구대학교","경기","경기·인천·강원","전문대"],["신성대학교","충남","대전·세종·충남·충북","전문대"],["신안산대학교","경기","경기·인천·강원","전문대"],["아주자동차대학교","충남","대전·세종·충남·충북","전문대"],["안동과학대학교","경북","대구·울산·부산·경북·경남","전문대"],["안산대학교","경기","경기·인천·강원","전문대"],["여주대학교","경기","경기·인천·강원","전문대"],["연성대학교","경기","경기·인천·강원","전문대"],["연암공과대학교","경남","대구·울산·부산·경북·경남","전문대"],["연암대학교","충남","대전·세종·충남·충북","전문대"],["영남외국어대학","경북","대구·울산·부산·경북·경남","전문대"],["영남이공대학교","대구","대구·울산·부산·경북·경남","전문대"],["영진사이버대학교","대구","대구·울산·부산·경북·경남","전문대"],["영진전문대학교","대구","대구·울산·부산·경북·경남","전문대"],["오산대학교","경기","경기·인천·강원","전문대"],["용인예술과학대학교","경기","경기·인천·강원","전문대"],["우송정보대학","대전","대전·세종·충남·충북","전문대"],["울산과학대학교","울산","대구·울산·부산·경북·경남","전문대"],["웅지세무대학교","경기","경기·인천·강원","전문대"],["원광보건대학교","전북","광주·전남·전북·제주","전문대"],["유한대학교","경기","경기·인천·강원","전문대"],["인덕대학교","서울","서울","전문대"],["인하공업전문대학","인천","경기·인천·강원","전문대"],["장안대학교","경기","경기·인천·강원","전문대"],["재능대학교","인천","경기·인천·강원","전문대"],["전남과학대학교","광주","광주·전남·전북·제주","전문대"],["전남도립대학교","광주","광주·전남·전북·제주","전문대"],["전북과학대학교","전북","광주·전남·전북·제주","전문대"],["전주기전대학","전북","광주·전남·전북·제주","전문대"],["전주비전대학교","전북","광주·전남·전북·제주","전문대"],["제주관광대학교","제주","광주·전남·전북·제주","전문대"],["제주한라대학교","제주","광주·전남·전북·제주","전문대"],["조선간호대학교","광주","광주·전남·전북·제주","전문대"],["조선이공대학교","광주","광주·전남·전북·제주","전문대"],["진주보건대학교","경남","대구·울산·부산·경북·경남","전문대"],["창원문성대학교","경남","대구·울산·부산·경북·경남","전문대"],["청강문화산업대학교","경기","경기·인천·강원","전문대"],["청암대학교","광주","광주·전남·전북·제주","전문대"],["춘해보건대학교","울산","대구·울산·부산·경북·경남","전문대"],["충남도립대학교","충남","대전·세종·충남·충북","전문대"],["충북도립대학교","충북","대전·세종·충남·충북","전문대"],["충북보건과학대학교","충북","대전·세종·충남·충북","전문대"],["충청대학교","충북","대전·세종·충남·충북","전문대"],["포항대학교","경북","대구·울산·부산·경북·경남","전문대"],["한국골프과학기술대학교","강원","경기·인천·강원","전문대"],["한국관광대학교","경기","경기·인천·강원","전문대"],["한국농수산대학교","전북","광주·전남·전북·제주","전문대"],["한국복지대학교","경기","경기·인천·강원","전문대"],["한국복지사이버대학교","경북","대구·울산·부산·경북·경남","전문대"],["한국승강기대학교","경남","대구·울산·부산·경북·경남","전문대"],["한국영상대학교","세종","대전·세종·충남·충북","전문대"],["한국폴리텍 I 대학 서울강서캠퍼스","서울","서울","전문대"],["한국폴리텍 I 대학 서울정수캠퍼스","서울","서울","전문대"],["한국폴리텍 I 대학 성남캠퍼스","경기","경기·인천·강원","전문대"],["한국폴리텍 I 대학 제주캠퍼스","제주","광주·전남·전북·제주","전문대"],["한국폴리텍 II 대학 남인천캠퍼스","인천","경기·인천·강원","전문대"],["한국폴리텍 II 대학 인천캠퍼스","인천","경기·인천·강원","전문대"],["한국폴리텍 II 대학 화성캠퍼스","경기","경기·인천·강원","전문대"],["한국폴리텍 III 대학 강릉캠퍼스","강원","경기·인천·강원","전문대"],["한국폴리텍 III 대학 원주캠퍼스","강원","경기·인천·강원","전문대"],["한국폴리텍 III 대학 춘천캠퍼스","강원","경기·인천·강원","전문대"],["한국폴리텍 IV 대학 대전캠퍼스","대전","대전·세종·충남·충북","전문대"],["한국폴리텍 IV 대학 아산캠퍼스","충남","대전·세종·충남·충북","전문대"],["한국폴리텍 IV 대학 청주캠퍼스","충북","대전·세종·충남·충북","전문대"],["한국폴리텍 IV 대학 충남캠퍼스","충남","대전·세종·충남·충북","전문대"],["한국폴리텍 V 대학 광주캠퍼스","광주","광주·전남·전북·제주","전문대"],["한국폴리텍 V 대학 순천캠퍼스","전남","광주·전남·전북·제주","전문대"],["한국폴리텍 V 대학 익산캠퍼스","전북","광주·전남·전북·제주","전문대"],["한국폴리텍 V 대학 전남캠퍼스","광주","광주·전남·전북·제주","전문대"],["한국폴리텍 V 대학 전북캠퍼스","전북","광주·전남·전북·제주","전문대"],["한국폴리텍 VI 대학 구미캠퍼스","경북","대구·울산·부산·경북·경남","전문대"],["한국폴리텍 VI 대학 대구캠퍼스","대구","대구·울산·부산·경북·경남","전문대"],["한국폴리텍 VI 대학 영남융합기술캠퍼스","대구","대구·울산·부산·경북·경남","전문대"],["한국폴리텍 VI 대학 영주캠퍼스","경북","대구·울산·부산·경북·경남","전문대"],["한국폴리텍 VII 대학 동부산캠퍼스","부산","대구·울산·부산·경북·경남","전문대"],["한국폴리텍 VII 대학 부산캠퍼스","부산","대구·울산·부산·경북·경남","전문대"],["한국폴리텍 VII 대학 울산캠퍼스","울산","대구·울산·부산·경북·경남","전문대"],["한국폴리텍 VII 대학 진주캠퍼스","경남","대구·울산·부산·경북·경남","전문대"],["한국폴리텍 VII 대학 창원캠퍼스","경남","대구·울산·부산·경북·경남","전문대"],["한국폴리텍 특성화대학 로봇캠퍼스","경북","대구·울산·부산·경북·경남","전문대"],["한국폴리텍 특성화대학 바이오캠퍼스","충남","대전·세종·충남·충북","전문대"],["한국폴리텍 특성화대학 반도체융합캠퍼스","경기","경기·인천·강원","전문대"],["한국폴리텍 특성화대학 항공캠퍼스","경남","대구·울산·부산·경북·경남","전문대"],["한림성심대학교","강원","경기·인천·강원","전문대"],["한양여자대학교","서울","서울","전문대"],["한영대학교","광주","광주·전남·전북·제주","전문대"],["혜전대학교","충남","대전·세종·충남·충북","전문대"],["호산대학교","경북","대구·울산·부산·경북·경남","전문대"]];
 
-    const searchInput = document.getElementById("searchInput");
-    const yearSelect = document.getElementById("yearSelect");
-    const videoGrid = document.getElementById("videoGrid");
-    const resultCount = document.getElementById("resultCount");
-    const summaryText = document.getElementById("summaryText");
-    const noticeText = document.getElementById("noticeText");
-    const moreWrap = document.getElementById("moreWrap");
-    const moreBtn = document.getElementById("moreBtn");
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const playerWrap = document.getElementById("playerWrap");
+    const ZONES = [
+      "ALL",
+      "서울",
+      "경기·인천·강원",
+      "대전·세종·충남·충북",
+      "대구·울산·부산·경북·경남",
+      "광주·전남·전북·제주",
+      "기타"
+    ];
 
-    function formatDuration(sec) {
-      const s = Number(sec) || 0;
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${m}:${String(r).padStart(2, "0")}`;
+    const ZONE_LABELS = {
+      "ALL": "전체 권역",
+      "서울": "서울",
+      "경기·인천·강원": "경기·인천·강원",
+      "대전·세종·충남·충북": "대전·세종·충남·충북",
+      "대구·울산·부산·경북·경남": "대구·울산·부산·경북·경남",
+      "광주·전남·전북·제주": "광주·전남·전북·제주",
+      "기타": "기타·미분류"
+    };
+
+    function normalizeKey(str) {
+      return str
+        .replace(/_/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
     }
 
-    function updateCounts() {
-      const total = allVideos.length;
-      const shortsCnt = allVideos.filter(v => v.format === "shorts").length;
-      const longCnt = allVideos.filter(v => v.format === "longform").length;
+    // Build lookup list sorted by descending name length so specific campus/branch names match first
+    const SCHOOL_ENTRIES = RAW_SCHOOLS.map(([name, city, zone, type]) => {
+      const norm = normalizeKey(name);
+      const compact = norm.replace(/\s+/g, "");
+      const baseNoBranch = normalizeKey(name.replace(/_?분교$/g, ""));
+      const compactNoBranch = baseNoBranch.replace(/\s+/g, "");
+      return {
+        name,
+        city,
+        zone,
+        type,
+        norm,
+        compact,
+        baseNoBranch,
+        compactNoBranch
+      };
+    }).sort((a, b) => b.compact.length - a.compact.length);
 
-      document.getElementById("tabAll").textContent = `전체 (${total.toLocaleString()})`;
-      document.getElementById("tabShorts").textContent = `쇼츠 (${shortsCnt.toLocaleString()})`;
-      document.getElementById("tabLong").textContent = `롱폼 (${longCnt.toLocaleString()})`;
-      summaryText.textContent = `총 ${total.toLocaleString()}개 영상 · 쇼츠 ${shortsCnt.toLocaleString()} · 롱폼 ${longCnt.toLocaleString()}`;
-    }
+    function matchSchool(title) {
+      const cleanTitle = (title || "").trim();
+      const normTitle = normalizeKey(cleanTitle);
+      const compactTitle = normTitle.replace(/\s+/g, "");
 
-    function populateYears() {
-      const years = [...new Set(allVideos.map(v => v.year).filter(Boolean))].sort((a, b) => b - a);
-      years.forEach(y => {
-        const opt = document.createElement("option");
-        opt.value = String(y);
-        opt.textContent = `${y}년`;
-        yearSelect.appendChild(opt);
-      });
-    }
-
-    function applyFilters() {
-      const q = searchQuery.trim().toLowerCase();
-      filteredVideos = allVideos.filter(v => {
-        if (currentFormat !== "all" && v.format !== currentFormat) return false;
-        if (currentYear !== "all" && String(v.year) !== currentYear) return false;
-        if (q && !(v.title || "").toLowerCase().includes(q)) return false;
-        return true;
-      });
-      visibleCount = PAGE_SIZE;
-      renderGrid();
-    }
-
-    function renderGrid() {
-      resultCount.textContent = `검색 결과: ${filteredVideos.length.toLocaleString()}개`;
-      const slice = filteredVideos.slice(0, visibleCount);
-
-      if (slice.length === 0) {
-        videoGrid.innerHTML = `<p class="sub">조건에 맞는 영상이 없습니다.</p>`;
-        moreWrap.style.display = "none";
-        return;
+      for (const entry of SCHOOL_ENTRIES) {
+        if (
+          normTitle.startsWith(entry.norm) ||
+          compactTitle.startsWith(entry.compact) ||
+          normTitle.startsWith(entry.baseNoBranch) ||
+          compactTitle.startsWith(entry.compactNoBranch)
+        ) {
+          return entry;
+        }
       }
 
-      videoGrid.innerHTML = slice.map(v => {
-        const isShorts = v.format === "shorts";
-        const badgeClass = isShorts ? "badge-shorts" : "badge-long";
-        const badgeLabel = isShorts ? "쇼츠" : "롱폼";
-        const thumb = v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+      // Fallback: extract leading token ending with 대학교/대학
+      const fallbackMatch = cleanTitle.match(/^([^\s]+?(?:대학교|대학)(?:\([^)]+\))?)/);
+      return {
+        name: fallbackMatch ? fallbackMatch[1] : "미분류",
+        city: "",
+        zone: "기타",
+        type: ""
+      };
+    }
+
+    function formatDuration(sec) {
+      const total = Number(sec) || 0;
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return `${mins}:${String(secs).padStart(2, "0")}`;
+    }
+
+    // App State
+    let allVideos = [];
+    let filteredVideos = [];
+    let selectedZone = "ALL";
+    let selectedType = "ALL";
+    let selectedFormat = "ALL";
+    let selectedSchool = "ALL";
+    let selectedYear = "ALL";
+    let searchQuery = "";
+    const PAGE_SIZE = 48;
+    let visibleCount = PAGE_SIZE;
+
+    // DOM Elements
+    const zoneListEl = document.getElementById("zoneList");
+    const typeGroupEl = document.getElementById("typeGroup");
+    const formatGroupEl = document.getElementById("formatGroup");
+    const schoolSelectEl = document.getElementById("schoolSelect");
+    const yearSelectEl = document.getElementById("yearSelect");
+    const searchInputEl = document.getElementById("searchInput");
+    const resetBtnEl = document.getElementById("resetBtn");
+    const gridContainerEl = document.getElementById("gridContainer");
+
+    const totalCountEl = document.getElementById("totalCount");
+    const totalShortsCountEl = document.getElementById("totalShortsCount");
+    const totalLongCountEl = document.getElementById("totalLongCount");
+    const latestDatePillEl = document.getElementById("latestDatePill");
+
+    const fmtAllCountEl = document.getElementById("fmtAllCount");
+    const fmtShortsCountEl = document.getElementById("fmtShortsCount");
+    const fmtLongCountEl = document.getElementById("fmtLongCount");
+
+    const filteredCountEl = document.getElementById("filteredCount");
+    const filteredShortsCountEl = document.getElementById("filteredShortsCount");
+    const filteredLongCountEl = document.getElementById("filteredLongCount");
+    const filteredSchoolCountEl = document.getElementById("filteredSchoolCount");
+
+    const activeTagsEl = document.getElementById("activeTags");
+    const loadMoreWrapEl = document.getElementById("loadMoreWrap");
+    const loadMoreBtnEl = document.getElementById("loadMoreBtn");
+
+    function renderSidebar() {
+      // Count videos per zone (respecting selectedType & selectedFormat)
+      const zoneCounts = { ALL: 0 };
+      ZONES.forEach(z => { if (z !== "ALL") zoneCounts[z] = 0; });
+
+      // Also count format breakdown for current zone & type
+      let fmtAll = 0;
+      let fmtShorts = 0;
+      let fmtLong = 0;
+
+      for (const v of allVideos) {
+        const typeOk = selectedType === "ALL" || v.schoolType === selectedType;
+        const fmtOk =
+          selectedFormat === "ALL" ||
+          (selectedFormat === "long" && v.isLongform) ||
+          (selectedFormat === "shorts" && !v.isLongform);
+
+        if (typeOk && fmtOk) {
+          zoneCounts.ALL += 1;
+          if (zoneCounts[v.zone] !== undefined) {
+            zoneCounts[v.zone] += 1;
+          } else {
+            zoneCounts["기타"] += 1;
+          }
+        }
+
+        const zoneOk = selectedZone === "ALL" || v.zone === selectedZone;
+        if (zoneOk && typeOk) {
+          fmtAll += 1;
+          if (v.isLongform) fmtLong += 1;
+          else fmtShorts += 1;
+        }
+      }
+
+      // Always render all ZONES including "기타" (기타·미분류)
+      zoneListEl.innerHTML = ZONES.map(zone => {
+        const isActive = selectedZone === zone;
         return `
-          <article class="card" data-id="${v.id}">
-            <div class="thumb-wrap">
-              <img src="${thumb}" alt="" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <div class="badges">
-                <span class="${badgeClass}">${badgeLabel}</span>
-                ${v.year ? `<span class="badge-year">${v.year}</span>` : ""}
-              </div>
-              <h3 class="title">${escapeHtml(v.title)}</h3>
-              <div class="meta">
-                <span>${v.published_at || ""}</span>
-                <span>${formatDuration(v.duration_sec)}</span>
-              </div>
-            </div>
-          </article>
+          <li>
+            <button type="button" class="zone-btn ${isActive ? "active" : ""}" data-zone="${zone}">
+              <span class="zone-name">${ZONE_LABELS[zone]}</span>
+              <span class="zone-count">${zoneCounts[zone].toLocaleString()}</span>
+            </button>
+          </li>
         `;
       }).join("");
 
-      moreWrap.style.display = filteredVideos.length > visibleCount ? "block" : "none";
+      fmtAllCountEl.textContent = fmtAll.toLocaleString();
+      fmtShortsCountEl.textContent = fmtShorts.toLocaleString();
+      fmtLongCountEl.textContent = fmtLong.toLocaleString();
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function updateSchoolDropdown() {
+      const schoolCounts = new Map();
+
+      for (const v of allVideos) {
+        if (selectedZone !== "ALL" && v.zone !== selectedZone) continue;
+        if (selectedType !== "ALL" && v.schoolType !== selectedType) continue;
+        if (selectedFormat === "long" && !v.isLongform) continue;
+        if (selectedFormat === "shorts" && v.isLongform) continue;
+        schoolCounts.set(v.schoolName, (schoolCounts.get(v.schoolName) || 0) + 1);
+      }
+
+      const sortedSchools = Array.from(schoolCounts.entries()).sort((a, b) =>
+        a[0].localeCompare(b[0], "ko")
+      );
+
+      if (selectedSchool !== "ALL" && !schoolCounts.has(selectedSchool)) {
+        selectedSchool = "ALL";
+      }
+
+      const options = [`<option value="ALL">전체 대학 (${sortedSchools.length}개교)</option>`];
+      for (const [name, cnt] of sortedSchools) {
+        const selectedAttr = name === selectedSchool ? "selected" : "";
+        options.push(`<option value="${name.replace(/"/g, "&quot;")}" ${selectedAttr}>${name} (${cnt})</option>`);
+      }
+      schoolSelectEl.innerHTML = options.join("");
     }
 
-    function openModal(video) {
-      document.getElementById("modalTitle").textContent = video.title;
-      document.getElementById("modalMeta").textContent =
-        `${video.format === "shorts" ? "쇼츠" : "롱폼"} · ${video.published_at || ""} · ${formatDuration(video.duration_sec)}`;
-      document.getElementById("ytDirectLink").href = `https://www.youtube.com/watch?v=${video.id}`;
-      playerWrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${video.id}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
-      modalBackdrop.classList.add("open");
+    function updateYearDropdown() {
+      const years = new Set();
+      for (const v of allVideos) {
+        if (v.year) years.add(String(v.year));
+      }
+      const sortedYears = Array.from(years).sort((a, b) => Number(b) - Number(a));
+      const options = [`<option value="ALL">전체 연도</option>`];
+      for (const y of sortedYears) {
+        options.push(`<option value="${y}">${y}년</option>`);
+      }
+      yearSelectEl.innerHTML = options.join("");
     }
 
-    function closeModal() {
-      modalBackdrop.classList.remove("open");
-      playerWrap.innerHTML = "";
+    function renderActiveTags() {
+      const tags = [];
+      if (selectedZone !== "ALL") tags.push(`권역: ${ZONE_LABELS[selectedZone]}`);
+      if (selectedType !== "ALL") tags.push(`학제: ${selectedType}`);
+      if (selectedFormat === "shorts") tags.push(`길이: 쇼츠(60초 미만)`);
+      if (selectedFormat === "long") tags.push(`길이: 롱폼(60초 이상)`);
+      if (selectedSchool !== "ALL") tags.push(`대학: ${selectedSchool}`);
+      if (selectedYear !== "ALL") tags.push(`연도: ${selectedYear}년`);
+      if (searchQuery.trim()) tags.push(`검색: "${searchQuery.trim()}"`);
+
+      activeTagsEl.innerHTML = tags
+        .map(t => `<span class="active-tag">${t}</span>`)
+        .join("");
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFormat = btn.dataset.format;
-        applyFilters();
+    function renderGrid() {
+      // Compute filtered counts & unique schools
+      let shortsCnt = 0;
+      let longCnt = 0;
+      const schoolsInFiltered = new Set();
+
+      for (const v of filteredVideos) {
+        if (v.isLongform) longCnt += 1;
+        else shortsCnt += 1;
+        if (v.schoolName && v.schoolName !== "미분류") {
+          schoolsInFiltered.add(v.schoolName);
+        }
+      }
+
+      filteredCountEl.textContent = filteredVideos.length.toLocaleString();
+      filteredShortsCountEl.textContent = shortsCnt.toLocaleString();
+      filteredLongCountEl.textContent = longCnt.toLocaleString();
+      filteredSchoolCountEl.textContent = schoolsInFiltered.size.toLocaleString();
+      renderActiveTags();
+
+      if (filteredVideos.length === 0) {
+        gridContainerEl.innerHTML = `<div class="state-box">조건에 일치하는 영상이 없습니다. 필터를 변경하거나 초기화해 보세요.</div>`;
+        loadMoreWrapEl.style.display = "none";
+        return;
+      }
+
+      const slice = filteredVideos.slice(0, visibleCount);
+      const cardsHtml = slice.map(v => {
+        const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`;
+        const regionBadgeText = v.city ? `${v.zone} · ${v.city}` : (v.zone === "기타" ? "기타·미분류" : v.zone);
+        const typeBadgeClass = v.schoolType === "4년제" ? "badge-4yr" : (v.schoolType === "전문대" ? "badge-2yr" : "");
+        const typeBadgeHtml = v.schoolType
+          ? `<span class="badge ${typeBadgeClass}">${v.schoolType}</span>`
+          : "";
+        const longBadgeHtml = v.isLongform
+          ? `<span class="badge badge-long">롱폼</span>`
+          : "";
+        const longThumbHtml = v.isLongform
+          ? `<span class="longform-thumb-badge">롱폼</span>`
+          : "";
+
+        return `
+          <a class="video-card ${v.isLongform ? "is-longform" : ""}" href="${watchUrl}" target="_blank" rel="noopener noreferrer">
+            <div class="thumb-wrap">
+              <img src="${v.thumb}" alt="${v.title.replace(/"/g, "&quot;")}" loading="lazy" />
+              ${longThumbHtml}
+              <span class="region-badge">${regionBadgeText}</span>
+              <span class="duration-badge">${formatDuration(v.duration_sec)}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-badges">
+                <span class="badge badge-school" title="${v.schoolName.replace(/"/g, "&quot;")}">${v.schoolName}</span>
+                ${typeBadgeHtml}
+                ${longBadgeHtml}
+                ${v.year ? `<span class="badge badge-year">${v.year}</span>` : ""}
+              </div>
+              <div class="card-title">${v.title}</div>
+              <div class="card-footer">
+                <span>${v.published_at || ""}</span>
+                <span>YouTube 보기 →</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join("");
+
+      gridContainerEl.innerHTML = `<div class="video-grid">${cardsHtml}</div>`;
+
+      if (visibleCount < filteredVideos.length) {
+        const remaining = filteredVideos.length - visibleCount;
+        loadMoreBtnEl.textContent = `더 보기 (${remaining.toLocaleString()}개 남음)`;
+        loadMoreWrapEl.style.display = "block";
+      } else {
+        loadMoreWrapEl.style.display = "none";
+      }
+    }
+
+    function applyFilters(resetPagination = true) {
+      if (resetPagination) visibleCount = PAGE_SIZE;
+      const q = searchQuery.trim().toLowerCase();
+
+      filteredVideos = allVideos.filter(v => {
+        if (selectedZone !== "ALL" && v.zone !== selectedZone) return false;
+        if (selectedType !== "ALL" && v.schoolType !== selectedType) return false;
+        if (selectedFormat === "long" && !v.isLongform) return false;
+        if (selectedFormat === "shorts" && v.isLongform) return false;
+        if (selectedSchool !== "ALL" && v.schoolName !== selectedSchool) return false;
+        if (selectedYear !== "ALL" && String(v.year) !== selectedYear) return false;
+        if (q && !v.searchTarget.includes(q)) return false;
+        return true;
       });
+
+      renderGrid();
+    }
+
+    // Event Listeners
+    zoneListEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".zone-btn");
+      if (!btn) return;
+      selectedZone = btn.dataset.zone;
+      renderSidebar();
+      updateSchoolDropdown();
+      applyFilters(true);
     });
 
-    searchInput.addEventListener("input", e => {
-      searchQuery = e.target.value;
-      applyFilters();
+    typeGroupEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".type-btn");
+      if (!btn) return;
+      selectedType = btn.dataset.type;
+      typeGroupEl.querySelectorAll(".type-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.type === selectedType);
+      });
+      renderSidebar();
+      updateSchoolDropdown();
+      applyFilters(true);
     });
 
-    yearSelect.addEventListener("change", e => {
-      currentYear = e.target.value;
-      applyFilters();
+    formatGroupEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".format-btn");
+      if (!btn) return;
+      selectedFormat = btn.dataset.format;
+      formatGroupEl.querySelectorAll(".format-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.format === selectedFormat);
+      });
+      renderSidebar();
+      updateSchoolDropdown();
+      applyFilters(true);
     });
 
-    moreBtn.addEventListener("click", () => {
+    schoolSelectEl.addEventListener("change", (e) => {
+      selectedSchool = e.target.value;
+      applyFilters(true);
+    });
+
+    yearSelectEl.addEventListener("change", (e) => {
+      selectedYear = e.target.value;
+      applyFilters(true);
+    });
+
+    let searchTimer = null;
+    searchInputEl.addEventListener("input", (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        searchQuery = e.target.value;
+        applyFilters(true);
+      }, 120);
+    });
+
+    resetBtnEl.addEventListener("click", () => {
+      selectedZone = "ALL";
+      selectedType = "ALL";
+      selectedFormat = "ALL";
+      selectedSchool = "ALL";
+      selectedYear = "ALL";
+      searchQuery = "";
+      searchInputEl.value = "";
+      yearSelectEl.value = "ALL";
+      typeGroupEl.querySelectorAll(".type-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.type === "ALL");
+      });
+      formatGroupEl.querySelectorAll(".format-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.format === "ALL");
+      });
+      renderSidebar();
+      updateSchoolDropdown();
+      applyFilters(true);
+    });
+
+    loadMoreBtnEl.addEventListener("click", () => {
       visibleCount += PAGE_SIZE;
       renderGrid();
     });
 
-    videoGrid.addEventListener("click", e => {
-      const card = e.target.closest(".card");
-      if (!card) return;
-      const vid = card.dataset.id;
-      const found = allVideos.find(v => v.id === vid);
-      if (found) openModal(found);
-    });
+    // Initialize
+    async function init() {
+      try {
+        const res = await fetch("./videos.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("videos.json 로드 실패");
+        const rawVideos = await res.json();
 
-    document.getElementById("closeModal").addEventListener("click", closeModal);
-    modalBackdrop.addEventListener("click", e => {
-      if (e.target === modalBackdrop) closeModal();
-    });
+        let latestDate = "";
+        let totalShorts = 0;
+        let totalLong = 0;
 
-    fetch("./videos.json")
-      .then(res => {
-        if (!res.ok) throw new Error("videos.json 없음");
-        return res.json();
-      })
-      .then(data => {
-        allVideos = Array.isArray(data) ? data : [];
-        updateCounts();
-        populateYears();
-        applyFilters();
-      })
-      .catch(() => {
-        noticeText.textContent = "videos.json 파일이 아직 저장소에 없습니다. videos.json을 업로드하면 5,424개 영상이 표시됩니다.";
-        summaryText.textContent = "videos.json 대기 중";
-        resultCount.textContent = "검색 결과: 0개";
-      });
+        allVideos = rawVideos.map(item => {
+          const matched = matchSchool(item.title);
+          const dur = Number(item.duration_sec) || 0;
+          const isLongform = dur >= 60;
+          if (isLongform) totalLong += 1;
+          else totalShorts += 1;
+
+          if (item.published_at && item.published_at > latestDate) {
+            latestDate = item.published_at;
+          }
+          const formatKeyword = isLongform ? "롱폼 longform" : "쇼츠 shorts";
+          return {
+            ...item,
+            duration_sec: dur,
+            isLongform,
+            schoolName: matched.name,
+            city: matched.city,
+            zone: matched.zone,
+            schoolType: matched.type,
+            searchTarget: `${item.title || ""} ${matched.name} ${matched.city} ${matched.zone} ${matched.type} ${formatKeyword}`.toLowerCase()
+          };
+        });
+
+        totalCountEl.textContent = allVideos.length.toLocaleString();
+        totalShortsCountEl.textContent = totalShorts.toLocaleString();
+        totalLongCountEl.textContent = totalLong.toLocaleString();
+        if (latestDate) {
+          latestDatePillEl.textContent = `최신 업데이트 ${latestDate}`;
+        }
+
+        renderSidebar();
+        updateSchoolDropdown();
+        updateYearDropdown();
+        applyFilters(true);
+      } catch (err) {
+        console.error(err);
+        gridContainerEl.innerHTML = `<div class="state-box">데이터(videos.json)를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>`;
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
