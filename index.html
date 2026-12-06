@@ -785,50 +785,146 @@
       "기타": "기타·미분류"
     };
 
+    function stripLeadingPrefix(str) {
+      return (str || "")
+        .trim()
+        .replace(/^\[[^\]]+\]\s*/g, "")
+        .replace(/^학생\s*경쟁력\s*\[(?:대학|전문대|대학교)\]\s*/i, "")
+        .replace(/^학생\s*경쟁력\s*/i, "")
+        .trim();
+    }
+
+    const SCHOOL_ALIASES = [
+      ["광운대", "광운대학교"],
+      ["서울과학기술대", "서울과학기술대학교"],
+      ["서울과학기대학교", "서울과학기술대학교"],
+      ["서울과기대", "서울과학기술대학교"],
+      ["한국공학대", "한국공학대학교"],
+      ["한국기술교육대", "한국기술교육대학교"],
+      ["국립한국해양대", "국립한국해양대학교"],
+      ["국립목포해양대", "국립목포해양대학교"],
+      ["국립금오공과대", "국립금오공과대학교"],
+      ["국립부경대", "국립부경대학교"],
+      ["국립창원대", "국립창원대학교"],
+      ["서울대", "서울대학교"],
+      ["연세대", "연세대학교"],
+      ["한성대", "한성대학교"],
+      ["중부대", "중부대학교"],
+      ["국립강릉원주학교", "국립강릉원주대학교"],
+      ["영산대학교(제2캠)", "영산대학교(양산)_제2캠퍼스"],
+      ["영산대학교 제2캠퍼스", "영산대학교(양산)_제2캠퍼스"],
+      ["영산대학교(제2캠퍼스)", "영산대학교(양산)_제2캠퍼스"],
+      ["영산대학교해운대캠", "영산대학교(해운대)"],
+      ["배제대학교", "배재대학교"],
+      ["한국골프대학교", "한국골프과학기술대학교"],
+      ["차의과대학교", "차의과학대학교"],
+      ["숙명대학교", "숙명여자대학교"],
+      ["카이스트", "한국과학기술원"]
+    ];
+
     function normalizeKey(str) {
-      return str
+      return (str || "")
         .replace(/_/g, " ")
         .replace(/\s+/g, " ")
         .trim()
         .toLowerCase();
     }
 
-    // Build lookup list sorted by descending name length so specific campus/branch names match first
+    function expandVariants(rawName) {
+      const variants = new Set();
+      const base = normalizeKey(rawName);
+      if (!base) return [];
+
+      const noGuk = base.replace(/^국립\s*/, "");
+      const candidates = [base, noGuk, `국립 ${noGuk}`];
+
+      if (/제2캠퍼스$/.test(base)) {
+        candidates.push(base.replace(/\s*제2캠퍼스$/, " 제2캠"));
+        candidates.push(base.replace(/\s*제2캠퍼스$/, "(제2캠)"));
+      }
+      if (/제3캠퍼스$/.test(base)) {
+        candidates.push(base.replace(/\s*제3캠퍼스$/, " 제3캠"));
+        candidates.push(base.replace(/\s*제3캠퍼스$/, "(제3캠)"));
+      }
+      if (/제4캠퍼스$/.test(base)) {
+        candidates.push(base.replace(/\s*제4캠퍼스$/, " 제4캠"));
+        candidates.push(base.replace(/\s*제4캠퍼스$/, "(제4캠)"));
+      }
+      if (/_?분교$/.test(base)) {
+        const noBranch = base.replace(/\s*분교$/, "");
+        candidates.push(noBranch);
+        candidates.push(noBranch.replace(/^국립\s*/, ""));
+      }
+
+      for (const c of candidates) {
+        const norm = normalizeKey(c);
+        const compact = norm.replace(/\s+/g, "");
+        if (norm) variants.add(norm);
+        if (compact) variants.add(compact);
+      }
+      return Array.from(variants);
+    }
+
     const SCHOOL_ENTRIES = RAW_SCHOOLS.map(([name, city, zone, type]) => {
-      const norm = normalizeKey(name);
-      const compact = norm.replace(/\s+/g, "");
-      const baseNoBranch = normalizeKey(name.replace(/_?분교$/g, ""));
-      const compactNoBranch = baseNoBranch.replace(/\s+/g, "");
+      const aliasNames = SCHOOL_ALIASES
+        .filter(([, target]) => target === name)
+        .map(([alias]) => alias);
+
+      const keys = Array.from(
+        new Set([name, ...aliasNames].flatMap(expandVariants))
+      ).sort((a, b) => b.length - a.length);
+
       return {
         name,
         city,
         zone,
         type,
-        norm,
-        compact,
-        baseNoBranch,
-        compactNoBranch
+        keys
       };
-    }).sort((a, b) => b.compact.length - a.compact.length);
+    }).sort((a, b) => b.keys[0].length - a.keys[0].length);
 
     function matchSchool(title) {
-      const cleanTitle = (title || "").trim();
-      const normTitle = normalizeKey(cleanTitle);
-      const compactTitle = normTitle.replace(/\s+/g, "");
+      const rawTitle = (title || "").trim();
+      const strippedTitle = stripLeadingPrefix(rawTitle);
+
+      const targets = [rawTitle, strippedTitle]
+        .filter(Boolean)
+        .map(t => {
+          const norm = normalizeKey(t);
+          const compact = norm.replace(/\s+/g, "");
+          return { norm, compact };
+        });
 
       for (const entry of SCHOOL_ENTRIES) {
-        if (
-          normTitle.startsWith(entry.norm) ||
-          compactTitle.startsWith(entry.compact) ||
-          normTitle.startsWith(entry.baseNoBranch) ||
-          compactTitle.startsWith(entry.compactNoBranch)
-        ) {
-          return entry;
+        for (const t of targets) {
+          if (entry.keys.some(k => t.norm.startsWith(k) || t.compact.startsWith(k))) {
+            return {
+              name: entry.name,
+              city: entry.city,
+              zone: entry.zone,
+              type: entry.type
+            };
+          }
         }
       }
 
-      // Fallback: extract leading token ending with 대학교/대학
-      const fallbackMatch = cleanTitle.match(/^([^\s]+?(?:대학교|대학)(?:\([^)]+\))?)/);
+      const isMultiSchoolSummary = /^(?:전국\s*)?\d+\s*개\s+/.test(strippedTitle);
+      if (!isMultiSchoolSummary) {
+        for (const entry of SCHOOL_ENTRIES) {
+          for (const t of targets) {
+            if (entry.keys.some(k => k.length >= 4 && t.compact.includes(k))) {
+              return {
+                name: entry.name,
+                city: entry.city,
+                zone: entry.zone,
+                type: entry.type
+              };
+            }
+          }
+        }
+      }
+
+      const fallbackMatch = strippedTitle.match(/^([^\s]+?(?:대학교|대학)(?:\([^)]+\))?)/);
       return {
         name: fallbackMatch ? fallbackMatch[1] : "미분류",
         city: "",
